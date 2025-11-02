@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slide Presentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .slide-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .slide {
+            display: none;
+            width: 90%;
+            max-width: 1200px;
+            height: 80vh;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 60px;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            color: #667eea;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            color: #764ba2;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        p {
+            font-size: 1.5rem;
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        li {
+            font-size: 1.5rem;
+            color: #555;
+            margin-bottom: 20px;
+            padding-left: 40px;
+            position: relative;
+        }
+
+        li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+            font-size: 1.8rem;
+        }
+
+        .controls {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 1000;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            background: white;
+            color: #667eea;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            background: #667eea;
+            color: white;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .slide-number {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            background: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 1.2rem;
+            color: #667eea;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .title-slide {
+            text-align: center;
+            align-items: center !important;
+        }
+
+        .title-slide h1 {
+            font-size: 4.5rem;
+            margin-bottom: 30px;
+        }
+
+        .title-slide p {
+            font-size: 2rem;
+            color: #666;
+        }
+
+        .highlight {
+            color: #764ba2;
+            font-weight: 600;
+        }
+
+        .center-content {
+            text-align: center;
+        }
+
+        .emoji {
+            font-size: 5rem;
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <!-- Slide 1: Title -->
+        <div class="slide active title-slide">
+            <div class="emoji">🎯</div>
+            <h1>Chào Mừng</h1>
+            <p>Bài Thuyết Trình Của Bạn</p>
+            <p style="font-size: 1.2rem; margin-top: 40px; color: #999;">Nhấn mũi tên hoặc nút điều hướng để tiếp tục</p>
+        </div>
+
+        <!-- Slide 2: Introduction -->
+        <div class="slide">
+            <h2>Giới Thiệu</h2>
+            <p>Đây là một slide thuyết trình hiện đại và tương tác được tạo bằng HTML, CSS và JavaScript.</p>
+            <ul>
+                <li>Thiết kế đẹp mắt và chuyên nghiệp</li>
+                <li>Hiệu ứng chuyển động mượt mà</li>
+                <li>Dễ dàng tùy chỉnh nội dung</li>
+                <li>Hỗ trợ điều hướng bằng phím</li>
+            </ul>
+        </div>
+
+        <!-- Slide 3: Features -->
+        <div class="slide">
+            <h2>Tính Năng Nổi Bật</h2>
+            <ul>
+                <li><span class="highlight">Responsive Design:</span> Tự động điều chỉnh theo màn hình</li>
+                <li><span class="highlight">Keyboard Navigation:</span> Sử dụng phím mũi tên để điều hướng</li>
+                <li><span class="highlight">Modern UI:</span> Giao diện hiện đại với gradient đẹp mắt</li>
+                <li><span class="highlight">Easy to Edit:</span> Dễ dàng chỉnh sửa và thêm slide mới</li>
+            </ul>
+        </div>
+
+        <!-- Slide 4: How to Use -->
+        <div class="slide">
+            <h2>Cách Sử Dụng</h2>
+            <p>Điều hướng slide rất đơn giản:</p>
+            <ul>
+                <li>Sử dụng nút <span class="highlight">"Trước"</span> và <span class="highlight">"Tiếp"</span> ở dưới cùng</li>
+                <li>Hoặc nhấn phím <span class="highlight">←</span> và <span class="highlight">→</span> trên bàn phím</li>
+                <li>Số trang hiển thị ở góc trên bên phải</li>
+                <li>Nhấn <span class="highlight">Esc</span> để thoát chế độ toàn màn hình</li>
+            </ul>
+        </div>
+
+        <!-- Slide 5: Customization -->
+        <div class="slide">
+            <h2>Tùy Chỉnh Slide</h2>
+            <p>Bạn có thể dễ dàng tùy chỉnh:</p>
+            <ul>
+                <li>Thay đổi màu sắc trong phần CSS</li>
+                <li>Thêm slide mới bằng cách copy cấu trúc HTML</li>
+                <li>Chỉnh sửa nội dung text, thêm hình ảnh</li>
+                <li>Điều chỉnh font chữ và kích thước</li>
+            </ul>
+        </div>
+
+        <!-- Slide 6: Thank You -->
+        <div class="slide title-slide">
+            <div class="emoji">🎉</div>
+            <h1>Cảm Ơn!</h1>
+            <p>Chúc bạn thuyết trình thành công</p>
+            <p style="font-size: 1.2rem; margin-top: 40px; color: #999;">Hãy tùy chỉnh slide theo ý muốn của bạn</p>
+        </div>
+    </div>
+
+    <div class="slide-number">
+        <span id="current-slide">1</span> / <span id="total-slides">6</span>
+    </div>
+
+    <div class="controls">
+        <button id="prev-btn">← Trước</button>
+        <button id="next-btn">Tiếp →</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const currentSlideSpan = document.getElementById('current-slide');
+        const totalSlidesSpan = document.getElementById('total-slides');
+
+        totalSlidesSpan.textContent = totalSlides;
+
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+            currentSlideSpan.textContent = currentSlide + 1;
+
+            // Update button states
+            prevBtn.disabled = currentSlide === 0;
+            nextBtn.disabled = currentSlide === totalSlides - 1;
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                showSlide(currentSlide + 1);
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                showSlide(currentSlide - 1);
+            }
+        }
+
+        // Button event listeners
+        nextBtn.addEventListener('click', nextSlide);
+        prevBtn.addEventListener('click', prevSlide);
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                prevSlide();
+            }
+        });
+
+        // Initialize
+        prevBtn.disabled = true;
+    </script>
+</body>
+</html>
